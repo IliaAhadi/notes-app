@@ -1,0 +1,95 @@
+import { Check, Ellipsis, Plus, Trash, X } from "lucide-react";
+import { useState } from "react";
+import { changeNoteColor, removeNote } from "../features/notes/notesSlice";
+import { COLOR_ICON, COLORS } from "../lib/constants";
+import { useAppDispatch } from "../lib/hooks";
+import type { NoteState } from "../lib/types";
+
+export default function NoteItem({ note }: { note: NoteState }) {
+  const [showOptions, setShowOptions] = useState(false);
+  const dispatch = useAppDispatch();
+
+  console.log(note.bgColor.split("-")[1]);
+
+  return (
+    <div
+      className={`${note.bgColor} rounded-lg overflow-hidden relative`}
+      key={note.id}
+    >
+      <div
+        className={`backdrop-blur-lg  absolute top-0 left-0 z-20 w-full cursor-pointer -translate-y-32 transition-transform duration-300 ${showOptions ? "visible translate-y-0" : `-translate-y-15 ${setTimeout(() => "invisible", 300)}`}`}
+      >
+        <div className="flex justify-between">
+          <div>
+            <span
+              className="flex items-center justify-center px-3 h-full hover:bg-[#ffffff3f]"
+              onClick={() => setShowOptions(false)}
+            >
+              <X color={COLOR_ICON} />
+            </span>
+          </div>
+
+          <div className="flex">
+            {COLORS.map((color) => (
+              <span
+                className={`${color} w-12 h-12 flex justify-center items-center`}
+                onClick={() =>
+                  dispatch(
+                    changeNoteColor({
+                      id: note.id,
+                      bgColor: color,
+                    }),
+                  )
+                }
+                key={color}
+              >
+                {note.bgColor === color && <Check />}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div
+          className={`flex items-center px-4 py-2 gap-4 text-[${COLOR_ICON}] font-bold shadow-sm hover:bg-[#ffffff3f]`}
+          onClick={() => dispatch(removeNote(note.id))}
+        >
+          <Trash size={20} /> Delete note
+        </div>
+      </div>
+
+      <div className="h-10 flex justify-between backdrop-brightness-75">
+        <div className="flex justify-start cursor-pointer flex-1">
+          <a
+            className="flex items-center px-2 hover:bg-[#ffffff3f]"
+            href="#title"
+          >
+            <Plus color={COLOR_ICON} />
+          </a>
+        </div>
+
+        <div className="flex justify-center flex-2 pt-2">
+          <div className="h-1 w-1/3 rounded-full bg-gray-300" />
+        </div>
+
+        <div className="flex justify-end cursor-pointer flex-1">
+          <span
+            className="flex items-center px-2 hover:bg-[#ffffff3f]"
+            onClick={() => setShowOptions((state) => !state)}
+          >
+            <Ellipsis color={COLOR_ICON} />
+          </span>
+          <span
+            className="flex items-center px-2 hover:bg-[#ffffff3f]"
+            onClick={() => dispatch(removeNote(note.id))}
+          >
+            <X color={COLOR_ICON} />
+          </span>
+        </div>
+      </div>
+      <div className="p-4">
+        <h3 className="font-bold text-3xl">{note.title}</h3>
+        <p dir="auto">{note.text}</p>
+      </div>
+    </div>
+  );
+}

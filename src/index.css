@@ -1,0 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-caveat: "Caveat", cursive;
+}
+html {
+  @apply scroll-smooth scroll-pt-10;
+}
+button {
+  @apply cursor-pointer;
+}
+
+label {
+  @apply cursor-text;
+}
+
+input:not(:placeholder-shown) + label {
+  @apply -translate-y-9;
+}
