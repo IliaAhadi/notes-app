@@ -5,7 +5,6 @@ import { COLORS } from "../lib/constants";
 import { useAppDispatch } from "../lib/hooks";
 import { noteSchema, type Note } from "../lib/types";
 import Input from "./Input";
-import { div } from "motion/react-client";
 
 export default function NotesForm() {
   const {
