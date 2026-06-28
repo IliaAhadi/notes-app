@@ -16,8 +16,8 @@ export default function App() {
         <div className="container mx-auto space-y-12">
           <Header />
           <NotesForm />
-          <NotesList />
         </div>
+        <NotesList />
       </div>
     </>
   );

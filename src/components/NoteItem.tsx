@@ -1,20 +1,33 @@
 import { Check, Ellipsis, Plus, Trash, X } from "lucide-react";
+import { motion } from "motion/react";
 import { useState } from "react";
 import { changeNoteColor, removeNote } from "../features/notes/notesSlice";
 import { COLOR_ICON, COLORS } from "../lib/constants";
 import { useAppDispatch } from "../lib/hooks";
 import type { NoteState } from "../lib/types";
+import { useSortable } from "@dnd-kit/react/sortable";
 
-export default function NoteItem({ note }: { note: NoteState }) {
+export default function NoteItem({
+  note,
+  index,
+}: {
+  note: NoteState;
+  index: number;
+}) {
   const [showOptions, setShowOptions] = useState(false);
   const dispatch = useAppDispatch();
-
-  console.log(note.bgColor.split("-")[1]);
+  const { ref, isDragging } = useSortable({
+    id: note.id,
+    index,
+  });
 
   return (
-    <div
-      className={`${note.bgColor} rounded-lg overflow-hidden relative`}
+    <motion.div
+      className={`${note.bgColor} rounded-lg overflow-hidden relative break-inside-avoid mb-6 wrap-break-word`}
       key={note.id}
+      layout
+      ref={ref}
+      data-dragging={isDragging}
     >
       <div
         className={`backdrop-blur-lg  absolute top-0 left-0 z-20 w-full cursor-pointer -translate-y-32 transition-transform duration-300 ${showOptions ? "visible translate-y-0" : `-translate-y-15 ${setTimeout(() => "invisible", 300)}`}`}
@@ -90,6 +103,6 @@ export default function NoteItem({ note }: { note: NoteState }) {
         <h3 className="font-bold text-3xl">{note.title}</h3>
         <p dir="auto">{note.text}</p>
       </div>
-    </div>
+    </motion.div>
   );
 }

@@ -3,8 +3,17 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { updateLocalStorage } from "../../lib/utils";
 import type { Note, NoteState } from "../../lib/types";
 
-const initialState: NoteState[] =
-  JSON.parse(localStorage.getItem("notes")!) || [];
+const initialState: NoteState[] = (() => {
+  const storedNotes = localStorage.getItem("notes");
+
+  if (!storedNotes) return [];
+
+  try {
+    return JSON.parse(storedNotes) as NoteState[];
+  } catch {
+    return [];
+  }
+})();
 
 export const counterSlice = createSlice({
   name: "notes",
@@ -26,6 +35,11 @@ export const counterSlice = createSlice({
       return filteredNote;
     },
 
+    sortNotes(_state, action: PayloadAction<NoteState[]>) {
+      updateLocalStorage(action.payload);
+      return action.payload;
+    },
+
     changeNoteColor(
       state,
       action: PayloadAction<{ id: string; bgColor: string }>,
@@ -42,5 +56,6 @@ export const counterSlice = createSlice({
   },
 });
 
-export const { addNewNote, removeNote, changeNoteColor } = counterSlice.actions;
+export const { addNewNote, removeNote, sortNotes, changeNoteColor } =
+  counterSlice.actions;
 export default counterSlice.reducer;
