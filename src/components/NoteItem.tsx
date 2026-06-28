@@ -43,7 +43,8 @@ export default function NoteItem({
 
   return (
     <motion.div
-      className={`${note.bgColor} rounded-lg overflow-hidden relative break-inside-avoid mb-6 wrap-break-word`}
+      className={`${note.bgColor} rounded-lg overflow-hidden relative w-full mb-4 break-inside-avoid`}
+      style={{ height: "auto" }}
       key={note.id}
       layout
       ref={ref}
@@ -125,8 +126,10 @@ export default function NoteItem({
         </div>
       </div>
       <div className="p-4">
-        <h3 className="font-bold text-3xl">{note.title}</h3>
-        <p dir="auto">{note.text}</p>
+        <h3 className="font-bold text-3xl wrap-break-word">{note.title}</h3>
+        <p className="wrap-break-word" dir="auto">
+          {note.text}
+        </p>
       </div>
     </motion.div>
   );

@@ -10,7 +10,7 @@ export default function NotesList() {
 
   return (
     <div>
-      <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 p-4">
+      <div className="columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-4 mx-auto p-4">
         <DragDropProvider
           onDragEnd={(event) => {
             if (event.canceled) return;

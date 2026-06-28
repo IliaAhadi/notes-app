@@ -19,3 +19,10 @@ label {
 input:not(:placeholder-shown) + label {
   @apply -translate-y-9;
 }
+
+@layer utilities {
+  .break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
