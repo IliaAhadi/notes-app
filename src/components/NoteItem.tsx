@@ -1,6 +1,6 @@
 import { Check, Ellipsis, Plus, Trash, X } from "lucide-react";
 import { motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { changeNoteColor, removeNote } from "../features/notes/notesSlice";
 import { COLOR_ICON, COLORS } from "../lib/constants";
 import { useAppDispatch } from "../lib/hooks";
@@ -16,10 +16,30 @@ export default function NoteItem({
 }) {
   const [showOptions, setShowOptions] = useState(false);
   const dispatch = useAppDispatch();
+  const optionsRef = useRef<HTMLDivElement>(null);
   const { ref, isDragging } = useSortable({
     id: note.id,
     index,
   });
+
+  useEffect(() => {
+    if (!showOptions) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        optionsRef.current &&
+        !optionsRef.current.contains(event.target as Node)
+      ) {
+        setShowOptions(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [showOptions]);
 
   return (
     <motion.div
@@ -30,7 +50,8 @@ export default function NoteItem({
       data-dragging={isDragging}
     >
       <div
-        className={`backdrop-blur-lg  absolute top-0 left-0 z-20 w-full cursor-pointer -translate-y-32 transition-transform duration-300 ${showOptions ? "visible translate-y-0" : `-translate-y-15 ${setTimeout(() => "invisible", 300)}`}`}
+        ref={optionsRef}
+        className={`backdrop-blur-lg absolute top-0 left-0 z-20 w-full cursor-pointer -translate-y-32 transition-transform duration-300 ${showOptions ? "visible translate-y-0" : `-translate-y-15 ${setTimeout(() => "invisible", 300)}`}`}
       >
         <div className="flex justify-between">
           <div>
@@ -75,6 +96,7 @@ export default function NoteItem({
           <a
             className="flex items-center px-2 hover:bg-[#ffffff3f]"
             href="#title"
+            aria-label="Add note"
           >
             <Plus color={COLOR_ICON} />
           </a>
@@ -87,7 +109,10 @@ export default function NoteItem({
         <div className="flex justify-end cursor-pointer flex-1">
           <span
             className="flex items-center px-2 hover:bg-[#ffffff3f]"
-            onClick={() => setShowOptions((state) => !state)}
+            onClick={(event) => {
+              event.stopPropagation();
+              setShowOptions((state) => !state);
+            }}
           >
             <Ellipsis color={COLOR_ICON} />
           </span>
