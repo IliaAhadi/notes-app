@@ -35,6 +35,11 @@ export const counterSlice = createSlice({
       return filteredNote;
     },
 
+    removeAllNotes() {
+      updateLocalStorage([]);
+      return [];
+    },
+
     sortNotes(_state, action: PayloadAction<NoteState[]>) {
       updateLocalStorage(action.payload);
       return action.payload;
@@ -56,6 +61,11 @@ export const counterSlice = createSlice({
   },
 });
 
-export const { addNewNote, removeNote, sortNotes, changeNoteColor } =
-  counterSlice.actions;
+export const {
+  addNewNote,
+  removeNote,
+  removeAllNotes,
+  sortNotes,
+  changeNoteColor,
+} = counterSlice.actions;
 export default counterSlice.reducer;

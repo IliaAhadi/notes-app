@@ -1,6 +1,7 @@
 import Header from "./components/Header";
 import NotesForm from "./components/NotesForm";
 import NotesList from "./components/NotesList";
+import NotesRemove from "./components/NotesRemove";
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
         <div className="container mx-auto space-y-12">
           <Header />
           <NotesForm />
+          <NotesRemove />
         </div>
         <NotesList />
       </div>
