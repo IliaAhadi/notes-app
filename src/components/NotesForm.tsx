@@ -36,8 +36,10 @@ export default function NotesForm() {
           <Input
             label="Enter your title"
             id="title"
-            {...register("title", { minLength: 2 })}
+            {...register("title")}
             error={errors.title?.message}
+            minLength={2}
+            maxLength={50}
           />
 
           <Input
@@ -45,6 +47,8 @@ export default function NotesForm() {
             id="text"
             {...register("text")}
             error={errors.text?.message}
+            minLength={2}
+            maxLength={400}
           />
 
           <div className="flex justify-between items-center">

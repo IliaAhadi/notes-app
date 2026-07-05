@@ -12,3 +12,9 @@ export type Note = z.input<typeof noteSchema>;
 export interface NoteState extends Note {
   id: string;
 }
+
+export interface EditedNote {
+  id: string;
+  title: string;
+  text: string;
+}

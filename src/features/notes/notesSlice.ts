@@ -26,9 +26,20 @@ export const counterSlice = createSlice({
       updateLocalStorage(state);
     },
 
-    removeNote(state, action: PayloadAction<string>) {
-      if (!action.payload) return;
+    editNote(
+      state,
+      action: PayloadAction<{ id: string; title: string; text: string }>,
+    ) {
+      const edited =state.map((note) =>
+        note.id === action.payload.id
+          ? { ...note, title: action.payload.title, text: action.payload.text }
+          : note,
+      );
+      console.log(state);
+      updateLocalStorage(edited);
+    },
 
+    removeNote(state, action: PayloadAction<string>) {
       const filteredNote = state.filter((note) => note.id !== action.payload);
       updateLocalStorage(filteredNote);
 
@@ -49,8 +60,6 @@ export const counterSlice = createSlice({
       state,
       action: PayloadAction<{ id: string; bgColor: string }>,
     ) {
-      if (!action.payload) return;
-
       state.map((note) =>
         note.id === action.payload.id
           ? (note.bgColor = action.payload.bgColor)
@@ -63,6 +72,7 @@ export const counterSlice = createSlice({
 
 export const {
   addNewNote,
+  editNote,
   removeNote,
   removeAllNotes,
   sortNotes,

@@ -1,11 +1,19 @@
+import { useSortable } from "@dnd-kit/react/sortable";
 import { Check, Ellipsis, Plus, Trash, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { changeNoteColor, removeNote } from "../features/notes/notesSlice";
+import { useForm } from "react-hook-form";
+import TextareaAutosize from "react-textarea-autosize";
+import {
+  changeNoteColor,
+  editNote,
+  removeNote,
+} from "../features/notes/notesSlice";
 import { COLOR_ICON, COLORS } from "../lib/constants";
 import { useAppDispatch } from "../lib/hooks";
-import type { NoteState } from "../lib/types";
-import { useSortable } from "@dnd-kit/react/sortable";
+import { noteSchema, type EditedNote, type NoteState } from "../lib/types";
+import z from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 export default function NoteItem({
   note,
@@ -21,6 +29,15 @@ export default function NoteItem({
     id: note.id,
     index,
   });
+  const { register, handleSubmit } = useForm<EditedNote>({
+    resolver: zodResolver(
+      noteSchema.omit({ bgColor: true }).extend({ id: z.uuid() }),
+    ),
+  });
+
+  function onSubmit(data: EditedNote) {
+    setTimeout(() => dispatch(editNote(data)), 1000);
+  }
 
   useEffect(() => {
     if (!showOptions) return;
@@ -125,12 +142,27 @@ export default function NoteItem({
           </span>
         </div>
       </div>
-      <div className="p-4">
-        <h3 className="font-bold text-3xl wrap-break-word">{note.title}</h3>
-        <p className="wrap-break-word" dir="auto">
-          {note.text}
-        </p>
-      </div>
+      <form className="p-4" onChange={handleSubmit(onSubmit)}>
+        <input type="hidden" defaultValue={note.id} {...register("id")} />
+
+        <TextareaAutosize
+          className="font-bold text-3xl wrap-break-word outline-none resize-none w-full"
+          dir="auto"
+          defaultValue={note.title}
+          {...register("title")}
+          minLength={2}
+          maxLength={50}
+        />
+
+        <TextareaAutosize
+          className="resize-none outline-none w-full wrap-break-word"
+          dir="auto"
+          defaultValue={note.text}
+          {...register("text")}
+          minLength={2}
+          maxLength={400}
+        />
+      </form>
     </motion.div>
   );
 }
